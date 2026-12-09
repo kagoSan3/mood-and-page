@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mood &amp; Page</title>
+  <meta name="description" content="Écris ton humeur : Mood & Page te propose un livre et une musique qui lui ressemblent.">
+
+  <!-- Avoid a light/dark flash: apply the saved theme before the CSS paints -->
+  <script>
+    try {
+      var t = localStorage.getItem('mp.theme');
+      if (t !== 'dark' && t !== 'light') t = (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+  </script>
+
+  <!-- PWA / install (Android + iOS) -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#fdebaa" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#2a1511" media="(prefers-color-scheme: dark)">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Mood &amp; Page">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Cute wallpaper: original doodle friends (sleepy star, tabby kitty, floppy bunny, ice-cream, book buddy, boba cup, cloud) -->
+  <svg class="deco" viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <path id="p-spark" d="M0,-9 C1,-3.5 3.5,-1 9,0 C3.5,1 1,3.5 0,9 C-1,3.5 -3.5,1 -9,0 C-3.5,-1 -1,-3.5 0,-9Z"/>
+      <path id="p-heart" d="M0,7 C-10,-1 -7,-10 0,-4.5 C7,-10 10,-1 0,7Z"/>
+      <path id="p-star" d="M0,-10 L3,-3.4 L9.5,-3 L4.6,1.6 L5.9,8.1 L0,4.8 L-5.9,8.1 L-4.6,1.6 L-9.5,-3 L-3,-3.4Z"/>
+      <path id="p-squig" d="M0,0 q3,-5 6,0 t6,0 t6,0 t6,0"/>
+      <g id="g-face">
+        <circle class="eye" cx="-7" cy="0" r="1.9"/><circle class="eye" cx="7" cy="0" r="1.9"/>
+        <ellipse class="blush" cx="-11.5" cy="5.5" rx="3.4" ry="2.1"/><ellipse class="blush" cx="11.5" cy="5.5" rx="3.4" ry="2.1"/>
+        <path class="dl thin" d="M-2.2,3.6 q2.2,2.6 4.4,0"/>
+      </g>
+      <g id="g-cloud"><circle cx="-15" cy="4" r="12"/><circle cx="1" cy="-4" r="16"/><circle cx="18" cy="3" r="13"/><rect x="-15" y="4" width="33" height="13" rx="6.5"/></g>
+    </defs>
+
+    <!-- soft colour puddles -->
+    <circle class="puddle p1" cx="350" cy="50" r="120"/>
+    <circle class="puddle p2" cx="20" cy="610" r="130"/>
+    <circle class="puddle p3" cx="360" cy="790" r="120"/>
+
+    <!-- sparkles, hearts, little stars, squiggles -->
+    <g class="confetti">
+      <use href="#p-spark" class="df-white" transform="translate(30 76) scale(1)"/>
+      <use href="#p-spark" class="df-white" transform="translate(246 70) scale(.7)"/>
+      <use href="#p-spark" class="df-white" transform="translate(372 214) scale(.9)"/>
+      <use href="#p-spark" class="df-white" transform="translate(124 168) scale(.6)"/>
+      <use href="#p-spark" class="df-white" transform="translate(214 262) scale(1.1)"/>
+      <use href="#p-spark" class="df-white" transform="translate(352 372) scale(.8)"/>
+      <use href="#p-spark" class="df-white" transform="translate(22 476) scale(.9)"/>
+      <use href="#p-spark" class="df-white" transform="translate(166 548) scale(.7)"/>
+      <use href="#p-spark" class="df-white" transform="translate(292 566) scale(1)"/>
+      <use href="#p-spark" class="df-white" transform="translate(112 646) scale(.8)"/>
+      <use href="#p-spark" class="df-white" transform="translate(262 668) scale(.6)"/>
+      <use href="#p-spark" class="df-white" transform="translate(378 616) scale(.7)"/>
+      <use href="#p-spark" class="df-white" transform="translate(32 788) scale(.8)"/>
+      <use href="#p-spark" class="df-white" transform="translate(142 826) scale(.6)"/>
+      <use href="#p-spark" class="df-white" transform="translate(362 812) scale(.9)"/>
+
+      <use href="#p-heart" class="df-pink2" transform="translate(82 224) scale(.8)"/>
+      <use href="#p-heart" class="df-pink2" transform="translate(300 334) scale(.7)"/>
+      <use href="#p-heart" class="df-pink2" transform="translate(182 432) scale(.6)"/>
+      <use href="#p-heart" class="df-pink2" transform="translate(372 524) scale(.9)"/>
+      <use href="#p-heart" class="df-pink2" transform="translate(240 604) scale(.7)"/>
+      <use href="#p-heart" class="df-pink2" transform="translate(22 646) scale(.7)"/>
+      <use href="#p-heart" class="df-pink2" transform="translate(130 764) scale(.8)"/>
+
+      <use href="#p-star" class="df-pist" transform="translate(172 112) scale(.9)"/>
+      <use href="#p-star" class="df-pist" transform="translate(262 168) scale(.7)"/>
+      <use href="#p-star" class="df-pist" transform="translate(64 524) scale(.8)"/>
+      <use href="#p-star" class="df-pist" transform="translate(332 648) scale(.7)"/>
+      <use href="#p-star" class="df-pist" transform="translate(210 804) scale(.9)"/>
+      <use href="#p-star" class="df-pist" transform="translate(30 380) scale(.6)"/>
+
+      <use href="#p-squig" class="sq" transform="translate(88 300)"/>
+      <use href="#p-squig" class="sq" transform="translate(262 506)"/>
+      <use href="#p-squig" class="sq" transform="translate(26 726)"/>
+      <use href="#p-squig" class="sq" transform="translate(300 240)"/>
+
+      <circle class="df-white" cx="52" cy="140" r="2.6"/><circle class="df-pink2" cx="204" cy="196" r="2.4"/><circle class="df-white" cx="338" cy="280" r="2.6"/>
+      <circle class="df-pist" cx="150" cy="320" r="2.4"/><circle class="df-white" cx="90" cy="420" r="2.6"/><circle class="df-pink2" cx="320" cy="430" r="2.4"/>
+      <circle class="df-white" cx="236" cy="480" r="2.6"/><circle class="df-pist" cx="40" cy="570" r="2.4"/><circle class="df-white" cx="190" cy="630" r="2.6"/>
+      <circle class="df-pink2" cx="350" cy="720" r="2.4"/><circle class="df-white" cx="84" cy="800" r="2.6"/><circle class="df-pist" cx="270" cy="780" r="2.4"/>
+    </g>
+
+    <!-- sleepy star -->
+    <g transform="translate(326 116) rotate(10)"><g class="fl">
+      <path class="dl df-ban" d="M0,-30 L8.2,-11.3 L28.5,-9.3 L13.3,4.3 L17.6,24.3 L0,14 L-17.6,24.3 L-13.3,4.3 L-28.5,-9.3 L-8.2,-11.3Z"/>
+      <path class="dl thin" d="M-10,-1 q3.2,3.4 6.4,0 M3.6,-1 q3.2,3.4 6.4,0"/>
+      <ellipse class="blush" cx="-12" cy="5.5" rx="3.4" ry="2.1"/><ellipse class="blush" cx="12" cy="5.5" rx="3.4" ry="2.1"/>
+      <path class="dl thin" d="M-2.5,4.6 q2.5,2.6 5,0"/>
+      <path class="dl thin" d="M24,-34 h8 l-8,9 h8 M37,-45 h5.5 l-5.5,6 h5.5"/>
+    </g></g>
+
+    <!-- tabby kitty with a leaf -->
+    <g transform="translate(46 318) rotate(-6)"><g class="fl d2">
+      <path class="dl df-cream" d="M-27,-12 L-25,-35 L-8,-23Z"/><path class="dl df-cream" d="M27,-12 L25,-35 L8,-23Z"/>
+      <path class="df-pink" d="M-23,-16 L-22.5,-27 L-14,-21Z"/><path class="df-pink" d="M23,-16 L22.5,-27 L14,-21Z"/>
+      <ellipse class="dl df-cream" cx="0" cy="0" rx="31" ry="25"/>
+      <path class="dl df-pist" d="M-2,-24 q9,-16 19,-9 q-3,14 -19,9Z"/>
+      <circle class="eye" cx="-11" cy="1" r="2.1"/><circle class="eye" cx="11" cy="1" r="2.1"/>
+      <ellipse class="blush" cx="-19" cy="8" rx="4" ry="2.4"/><ellipse class="blush" cx="19" cy="8" rx="4" ry="2.4"/>
+      <ellipse class="df-pink2" cx="0" cy="5.2" rx="2.6" ry="1.7"/>
+      <path class="dl thin" d="M-4.5,9 q2.25,3 4.5,0 q2.25,3 4.5,0"/>
+      <path class="dl thin" d="M-33,3 l-11,-3 M-33,8 l-11,2.5 M33,3 l11,-3 M33,8 l11,2.5"/>
+    </g></g>
+
+    <!-- cloud buddy -->
+    <g transform="translate(306 246) scale(.95)"><g class="fl d3">
+      <use href="#g-cloud" class="cloud-o"/><use href="#g-cloud" class="cloud-f"/>
+      <use href="#g-face" transform="translate(2 2)"/>
+    </g></g>
+
+    <!-- boba cup with cat ears -->
+    <g transform="translate(344 452) rotate(6)"><g class="fl d4">
+      <path class="dl df-pist" d="M5,-24 L14,-52 L19.5,-50 L10.5,-23Z"/>
+      <path class="dl df-cream" d="M-20,-21 L-18,-36 L-8,-25Z"/><path class="dl df-cream" d="M20,-21 L18,-36 L8,-25Z"/>
+      <path class="dl df-pink" d="M-21,-18 L21,-18 L16,28 q-1,6 -7,6 h-18 q-6,0 -7,-6Z"/>
+      <ellipse class="dl df-cream" cx="0" cy="-19" rx="23" ry="6"/>
+      <use href="#g-face" transform="translate(0 -3)"/>
+      <circle class="df-ink" cx="-11" cy="27" r="3"/><circle class="df-ink" cx="-3" cy="29" r="3"/><circle class="df-ink" cx="6" cy="27" r="3"/><circle class="df-ink" cx="12" cy="28" r="2.6"/><circle class="df-ink" cx="-7" cy="21.5" r="2.6"/><circle class="df-ink" cx="3" cy="21" r="2.6"/>
+    </g></g>
+
+    <!-- floppy-ear bunny -->
+    <g transform="translate(58 706) rotate(-4)"><g class="fl d5">
+      <ellipse class="dl df-pink" cx="-27" cy="-4" rx="9" ry="21" transform="rotate(16 -27 -4)"/>
+      <ellipse class="dl df-pink" cx="27" cy="-4" rx="9" ry="21" transform="rotate(-16 27 -4)"/>
+      <path class="dl df-cream" d="M-22,30 q-6,-18 0,-26 q22,-10 44,0 q6,8 0,26 q-22,8 -44,0Z"/>
+      <ellipse class="dl df-cream" cx="0" cy="-8" rx="28" ry="24"/>
+      <use href="#g-face" transform="translate(0 -6)"/>
+      <ellipse class="df-pink2" cx="0" cy="-2.2" rx="2" ry="1.4"/>
+      <ellipse class="dl df-pink" cx="-11" cy="33" rx="6" ry="3"/><ellipse class="dl df-pink" cx="11" cy="33" rx="6" ry="3"/>
+    </g></g>
+
+    <!-- book buddy -->
+    <g transform="translate(196 726)"><g class="fl d6">
+      <path class="dl df-cream" d="M-30,-14 q15,-7 30,0 q15,-7 30,0 v32 q-15,-7 -30,0 q-15,-7 -30,0Z"/>
+      <path class="dl thin" d="M0,-14 v32"/>
+      <use href="#g-face" transform="translate(0 0)"/>
+      <path class="dl df-pist" d="M21,-15 v15 l-3.5,-3.6 l-3.5,3.6 v-15Z"/>
+      <path class="dl" d="M-9,19 v9 M9,19 v9 M-30,4 q-8,2 -9,10 M30,4 q8,2 9,10"/>
+      <ellipse class="dl df-pink" cx="-9" cy="29.5" rx="5" ry="2.5"/><ellipse class="dl df-pink" cx="9" cy="29.5" rx="5" ry="2.5"/>
+    </g></g>
+
+    <!-- ice-cream cone -->
+    <g transform="translate(332 704) rotate(5)"><g class="fl d7">
+      <path class="dl df-ban" d="M-17,8 L17,8 L0,56Z"/>
+      <path class="dl thin" d="M-9,14 L3,32 M-2,12 L8,26 M9,14 L-3,32 M2,12 L-8,26"/>
+      <path class="dl df-pink" d="M-25,9 C-29,-14 -14,-26 0,-26 C14,-26 29,-14 25,9 q-5,6 -10,0 q-5,6 -10,0 q-5,6 -10,0 q-5,6 -10,0 q-5,6 -10,0Z"/>
+      <use href="#g-face" transform="translate(0 -6)"/>
+      <rect class="df-pist" x="-14" y="-18" width="5" height="2.2" rx="1.1" transform="rotate(30 -12 -17)"/>
+      <rect class="df-white" x="9" y="-19" width="5" height="2.2" rx="1.1" transform="rotate(-25 11 -18)"/>
+      <rect class="df-pist" x="14" y="-9" width="5" height="2.2" rx="1.1" transform="rotate(60 16 -8)"/>
+      <circle class="dl df-pink2" cx="0" cy="-31" r="5"/><path class="dl thin" d="M0,-36 q3,-6 7,-7"/>
+    </g></g>
+  </svg>
+
+  <div class="app" id="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+          <rect width="32" height="32" rx="11" fill="currentColor"/>
+          <path d="M6.5 17.5c3.2-1.7 6.4-1.7 9.5.3 3.1-2 6.3-2 9.5-.3v7c-3.2-1.5-6.4-1.3-9.5.7-3.1-2-6.3-2.2-9.5-.7z" fill="var(--logo-ink)"/>
+          <path d="M16 18v6.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <path d="M16 5.2c.5 2.6 1.6 3.7 4.2 4.2-2.6.5-3.7 1.6-4.2 4.2-.5-2.6-1.6-3.7-4.2-4.2 2.6-.5 3.7-1.6 4.2-4.2z" fill="var(--logo-ink)"/>
+        </svg>
+        <span class="brand-name">Mood <span class="amp">&amp;</span> Page</span>
+      </div>
+      <div class="top-actions">
+        <button id="btn-install" class="chip-btn install" type="button" hidden>
+          <span data-icon="download"></span><span data-i18n="install">Installer</span>
+        </button>
+        <button id="btn-lang" class="chip-btn" type="button" data-i18n-aria="lang" aria-label="Changer de langue">FR</button>
+        <button id="btn-theme" class="icon-btn" type="button" data-i18n-aria="theme" aria-label="Changer de thème"></button>
+      </div>
+    </header>
+
+    <main class="main">
+
+      <!-- ============ DISCOVER ============ -->
+      <section id="view-discover" class="view" aria-labelledby="h-discover">
+        <div id="ios-hint" class="hint" hidden>
+          <p data-i18n="iosHint">Pour installer sur iPhone : touche Partager, puis « Sur l'écran d'accueil ».</p>
+          <button id="ios-hint-close" class="icon-btn sm" type="button" data-i18n-aria="dismiss" aria-label="Fermer"><span data-icon="x"></span></button>
+        </div>
+
+        <h1 id="h-discover" class="headline" data-i18n="headline">Comment te sens‑tu, là, maintenant ?</h1>
+        <p class="lede" data-i18n="tagline">Écris quelques mots : je te propose un livre et une musique pour ce moment.</p>
+
+        <form id="mood-form" novalidate>
+          <label class="sr-only" for="mood-input" data-i18n="label">Ton humeur du moment</label>
+          <div class="field">
+            <textarea id="mood-input" rows="4" maxlength="500" dir="auto" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+            <div class="field-foot"><span id="count" class="count">0/500</span></div>
+          </div>
+
+          <p class="section-label" data-i18n="quick">Humeurs rapides</p>
+          <div id="tags" class="chips" role="group" aria-label="Humeurs rapides" data-i18n-aria="quick"></div>
+
+          <p class="section-label" data-i18n="quickSearch">Ou cherche précisément</p>
+          <div id="tags-search" class="chips chips-search" role="group" aria-label="Ou cherche précisément" data-i18n-aria="quickSearch"></div>
+
+          <p class="section-label" data-i18n="pickLang">Langue des suggestions</p>
+          <div id="lang-seg" class="seg" role="radiogroup" aria-label="Langue des suggestions">
+            <button type="button" role="radio" aria-checked="true" data-lang="fr" lang="fr" class="is-on">Français</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="en" lang="en">English</button>
+            <button type="button" role="radio" aria-checked="false" data-lang="ar" lang="ar">العربية</button>
+          </div>
+
+          <label class="switch" for="ar-first">
+            <input id="ar-first" type="checkbox" role="switch" checked>
+            <span class="track" aria-hidden="true"><i></i></span>
+            <span class="switch-txt"><strong data-i18n="arFirst">Priorité aux livres en arabe</strong><small data-i18n="arFirstSub">Les livres écrits en arabe passent en premier.</small></span>
+          </label>
+
+          <button id="btn-find" class="btn primary block" type="submit">
+            <span data-icon="spark"></span><span data-i18n="find">Trouver mon duo</span>
+          </button>
+        </form>
+
+        <div id="result" class="result" aria-live="polite" hidden></div>
+      </section>
+
+      <!-- ============ MY SHELF ============ -->
+      <section id="view-shelf" class="view" aria-labelledby="h-shelf" hidden>
+        <h1 id="h-shelf" class="headline" data-i18n="shelfTitle">Mon étagère</h1>
+        <p class="lede" data-i18n="shelfSub">Tes moments gardés, avec le livre et la musique qui allaient avec.</p>
+
+        <div id="shelf-empty" class="empty">
+          <svg viewBox="0 0 120 90" aria-hidden="true" focusable="false">
+            <rect x="14" y="66" width="92" height="5" rx="2.5" fill="var(--line)"/>
+            <rect x="24" y="30" width="13" height="36" rx="2" fill="var(--sage-soft)" stroke="var(--sage)" stroke-width="2"/>
+            <rect x="40" y="22" width="13" height="44" rx="2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+            <rect x="56" y="34" width="13" height="32" rx="2" fill="var(--sky-soft)" stroke="var(--sky)" stroke-width="2"/>
+            <path d="M80 66l9-30 11 3-9 30z" fill="var(--surface-2)" stroke="var(--muted)" stroke-width="2" stroke-linejoin="round"/>
+          </svg>
+          <p class="empty-title" data-i18n="shelfEmpty">Ton étagère est vide pour l'instant.</p>
+          <p class="empty-sub" data-i18n="shelfEmptySub">Garde un duo qui te parle : il apparaîtra ici avec la date et tes mots.</p>
+        </div>
+
+        <div id="shelf-list" class="shelf-list" hidden></div>
+        <p class="privacy" data-i18n="privacy">Tes moments restent sur cet appareil.</p>
+      </section>
+    </main>
+
+    <nav class="tabbar" aria-label="Navigation">
+      <button type="button" class="tab is-active" data-view="discover" aria-current="page">
+        <span class="tab-ico" data-icon="compass"></span><span data-i18n="navDiscover">Découvrir</span>
+      </button>
+      <button type="button" class="tab" data-view="shelf">
+        <span class="tab-ico" data-icon="shelf"></span><span data-i18n="navShelf">Mon étagère</span>
+        <span id="shelf-badge" class="badge" hidden>0</span>
+      </button>
+    </nav>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
